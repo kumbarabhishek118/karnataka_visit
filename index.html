@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karnataka Tourism - Explore the Garden State</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6; color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        header {
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+            padding: 1rem 0; position: fixed; width: 100%; top: 0; z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1); transition: all 0.3s;
+        }
+        nav { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 2rem; }
+        .logo { font-size: 1.8rem; font-weight: bold; color: #d32f2f; }
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links a { text-decoration: none; color: #333; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: #d32f2f; }
+        .hero {
+            height: 100vh; 
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.3)), 
+            url('https://th.bing.com/th/id/OIP.9Tm5QxEzyWhRVLgSPlSUAQHaE8?w=332&h=181&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3') center/cover;
+            display: flex; align-items: center; justify-content: center; text-align: center; color: white;
+        }
+        .hero-content h1 { font-size: 4rem; margin-bottom: 1rem; text-shadow: 3px 3px 6px rgba(0,0,0,0.8); }
+        .hero-content p { font-size: 1.5rem; margin-bottom: 2rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); }
+        .cta-btn {
+            background: #d32f2f; color: white; padding: 1rem 2.5rem; text-decoration: none;
+            border-radius: 50px; font-size: 1.2rem; font-weight: bold; transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(211,47,47,0.4);
+        }
+        .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(211,47,47,0.6); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 6rem 2rem 3rem; }
+        .section-title { text-align: center; font-size: 3rem; margin-bottom: 4rem; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .places-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 2.5rem;
+        }
+        .place-card {
+            background: rgba(255,255,255,0.97); border-radius: 20px; overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15); transition: all 0.4s; cursor: pointer;
+        }
+        .place-card:hover { transform: translateY(-12px); box-shadow: 0 35px 70px rgba(0,0,0,0.25); }
+        .place-image {
+            height: 280px; position: relative; overflow: hidden;
+        }
+        .place-image img {
+            width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s;
+        }
+        .place-card:hover .place-image img { transform: scale(1.1); }
+        .place-overlay {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(45deg, rgba(211,47,47,0.85), rgba(102,126,234,0.85));
+            opacity: 0; transition: opacity 0.4s; display: flex; align-items: center; justify-content: center;
+        }
+        .place-card:hover .place-overlay { opacity: 1; }
+        .place-overlay h3 { color: white; font-size: 1.8rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); }
+        .place-content { padding: 2rem; }
+        .place-title { font-size: 1.8rem; margin-bottom: 0.8rem; color: #d32f2f; }
+        .place-desc { color: #555; margin-bottom: 1.5rem; line-height: 1.7; }
+        .place-tags { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+        .tag {
+            background: linear-gradient(45deg, #e3f2fd, #bbdefb); color: #1976d2; padding: 0.4rem 1rem;
+            border-radius: 25px; font-size: 0.85rem; font-weight: 600;
+        }
+        .stats {
+            background: rgba(255,255,255,0.95); padding: 4rem 2rem; margin: 5rem 0; border-radius: 20px;
+            text-align: center;
+        }
+        .stats h2 { color: #333; font-size: 2.5rem; margin-bottom: 2rem; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; }
+        .stat .stat-number { font-size: 3.5rem; font-weight: bold; color: #d32f2f; display: block; }
+        .footer {
+            background: rgba(0,0,0,0.9); color: white; text-align: center; padding: 3rem 2rem;
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 2.8rem; }
+            .section-title { font-size: 2.2rem; }
+            .places-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🌿 Karnataka Tourism</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#places">Places</a></li>
+                <li><a href="#stats">Facts</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Discover Karnataka</h1>
+            <p>One State. Many Worlds.</p>
+            <a href="#places" class="cta-btn">Explore Places →</a>
+        </div>
+    </section>
+
+    <div class="container">
+        <h2 class="section-title" id="places">Top 8 Must-Visit Places</h2>
+        
+        <div class="places-grid">
+            <!-- Bengaluru -->
+            <div class="place-card">
+                <div class="place-image">
+                    <img src="https://media1.thrillophilia.com/filestore/63znh36mzyxi2gmmbn4c38mekupu_1562854402_lal_bagh.jpg" alt="Bengaluru City">
+                    <div class="place-overlay">
+                        <h3>Bengaluru</h3>
+                    </div>
+                </div>
+                <div class="place-content">
+                    <h3 class="place-title">Bengaluru (Silicon Valley)</h3>
+                    <p>Cubbon Park, Lalbagh Gardens, Bangalore Palace, and vibrant IT hub with amazing food scene!</p>
+                    <div class="place-tags">
+                        <span class="tag">🏙️ Modern City</span>
+                        <span class="tag">🌳 Gardens</span>
+                        <span class="tag">🍽️ Foodie Heaven</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mysore Palace -->
+            <div class="place-card">
+                <div class="place-image">
+                    <img src="https://cdn.britannica.com/27/242227-050-48358A10/Mysore-Palace-Mysuru-Karnataka-India.jpg" alt="Mysore Palace">
+                    <div class="place-overlay">
+                        <h3>Mysore Palace</h3>
+                    </div>
+                </div>
+                <div class="place-content">
+                    <h3 class="place-title">Mysore Palace</h3>
+                    <p>Grandest palace in India! Famous for Dasara festival with millions of lights and royal heritage.</p>
+                    <div class="place-tags">
+                        <span class="tag">🏰 Royal Heritage</span>
+                        <span class="tag">🎆 Dasara Festival</span>
+                        <span class="tag">🌅 Chamundi Hills</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hampi -->
+            <div class="place-card">
+                <div class="place-image">
+                    <img src="https://thumbs.dreamstime.com/b/hampi-temple-complex-unesco-world-heritage-site-karnataka-india-hampi-also-referred-to-as-group-monuments-hampi-118447643.jpg" alt="Hampi Ruins">
+                    <div class="place-overlay">
+                        <h3>Hampi</h3>
+                    </div>
+                </div>
+                <div class="place-content">
+                    <h3 class="place-title">Hampi (UNESCO Site)</h3>
+                    <p>Ancient ruins of Vijayanagara Empire. Virupaksha Temple, boulder landscapes, and epic history.</p>
+                    <div class="place-tags">
+                        <span class="tag">🛕 UNESCO Heritage</span>
+                        <span class="tag">⛰️ Ancient Ruins</span>
+                        <span class="tag">🌄 Sunrise Point</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coorg -->
+            <div class="place-card">
+                <div class="place-image">
+                    <img src="https://www.theindia.co.in/blog/wp-content/uploads/2019/03/Abbey_Falls_in_Madikeri_Coorg.jpg" alt="Coorg Hills">
+                    <div class="place-overlay">
+                        <h3>Coorg</h3>
+                    </div>
+                </div>
+                <div class="place-content">
+                    <h3 class="place-title">Coorg (Scotland of India)</h3>
+                    <p>Coffee plantations, misty hills, Abbey Falls, Dubare Elephant Camp. Nature lover's paradise!</p>
+                    <div class="place-tags">
+                        <span class="tag">🌿 Hill Station</span>
+                        <span class="tag">☕ Coffee Plantations</span>
+                        <span class="tag">🏞️ Waterfalls</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gokarna -->
+            <div class="place-card">
+                <div class="place-image">
+                    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Gokarna Beach">
+                    <div class="place-overlay">
+                        <h3>Gokarna</h3>
+                    </div>
+                </div>
+                <div class="place-content">
+                    <h3 class="place-title">Gokarna Beaches</h3>
+                    <p>Pristine beaches better than Goa! Om Beach, Kudle Beach, Mahabaleshwar Temple spirituality.</p>
+                    <div class="place-tags">
+                        <span class="tag">🏖️ Paradise Beaches</span>
+                        <span class="tag">🕉️ Spiritual</span>
+                        <span class="tag">🌊 Surfing</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chikmagalur -->
+            <div class="place-card">
+                <div class="place-image">
+                    <img src="https://www.bynekaadu.com/wp-content/uploads/2024/03/Places-to-Visit-in-Chikmagalur-in-2-Days-1.png" alt="Chikmagalur">
+                    <div class="place-overlay">
+                        <h3>Chikmagalur</h3>
+                    </div>
+                </div>
+                <div class="place-content">
+                    <h3 class="place-title">Chikmagalur</h3>
+                    <p>Birthplace of coffee in India! Mullayanagiri peak, Hebbe Falls, trekking paradise.</p>
+                    <div class="place-tags">
+                        <span class="tag">⛰️ Trekking</span>
+                        <span class="tag">☕ Coffee Origin</span>
+                        <span class="tag">🌥️ Highest Peak</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Badami -->
+            <div class="place-card">
+                <div class="place-image">
+                    <img src="https://climbingbadami.in/wp-content/uploads/2016/07/View_of_Bhutanatha_temple_in_Badami_during_monsoon.jpg" alt="Badami Caves">
+                    <div class="place-overlay">
+                        <h3>Badami</h3>
+                    </div>
+                </div>
+                <div class="place-content">
+                    <h3 class="place-title">Badami Cave Temples</h3>
+                    <p>6th century rock-cut temples! UNESCO tentative site with stunning architecture.</p>
+                    <div class="place-tags">
+                        <span class="tag">🪨 Rock-cut Caves</span>
+                        <span class="tag">🏛️ Ancient Architecture</span>
+                        <span class="tag">🌅 Agastya Lake</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Belur & Halebidu -->
+            <div class="place-card">
+                <div class="place-image">
+                    <img src="https://www.tusktravel.com/blog/wp-content/uploads/2022/12/Halebidu-Belur-Karnataka.jpg" alt="Belur Temple">
+                    <div class="place-overlay">
+                        <h3>Belur-Halebidu</h3>
+                    </div>
+                </div>
+                <div class="place-content">
+                    <h3 class="place-title">Belur & Halebidu Temples</h3>
+                    <p>Hoysala architecture masterpieces! Intricate carvings that took centuries to complete.</p>
+                    <div class="place-tags">
+                        <span class="tag">🛕 Hoysala Art</span>
+                        <span class="tag">✨ Intricate Carvings</span>
+                        <span class="tag">📜 12th Century</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section id="stats" class="stats">
+            <h2>🌟 Why Karnataka is a Must-Visit!</h2>
+            <div class="stats-grid">
+                <div class="stat">
+                    <span class="stat-number">27M+</span>
+                    <p>Annual Tourists</p>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">30K+</span>
+                    <p>Hotels Available</p>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">22</span>
+                    <p>UNESCO Sites</p>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">365</span>
+                    <p>Festivals Yearly</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 Karnataka Tourism Portal | <strong>One State. Many Worlds.</strong><br>
+        <small>Images by <a href="https://unsplash.com" style="color:#d32f2f;">Unsplash</a> | Built with ❤️ for travelers</small></p>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', e => {
+                e.preventDefault();
+                document.querySelector(anchor.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            document.querySelector('header').style.background = window.scrollY > 100 ? 
+                'rgba(255,255,255,0.98)' : 'rgba(255,255,255,0.95)';
+        });
+
+        // Image lazy loading & animation
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0
